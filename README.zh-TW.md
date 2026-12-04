@@ -70,11 +70,17 @@ hardware_init finish
 
 ## 建置與產物
 
+以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 可直接使用 CS+／CC-RL 建置。以下為在此 Transfer 目錄透過 Windows PowerShell 5.1 執行的替代入口：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Helper 準備工程、呼叫 clean build、檢查 CS+ summary 並封裝 HEX，不需要安裝 Python 或 SRecord。
 
@@ -131,3 +137,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 - 診斷 UART0 使用 115200、8-N-1。Terminal TX 接 Device UART0 RX，兩端共地。
 - 傳送 `z` 或 `Z`，由前景迴圈要求一般 MCU reset。
 - App 重啟沿用既有 Boot／App 驗證流程。Tool Enter Boot 仍為獨立的更新模式操作。
+
+## 角色與啟動流程
+
+- 角色：Transfer。
+- [F24／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。

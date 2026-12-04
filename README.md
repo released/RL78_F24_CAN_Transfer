@@ -83,11 +83,17 @@ otherwise changes main-loop timing.
 
 ## Build and artifacts
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run from this Transfer directory with Windows PowerShell 5.1 and CS+/CC-RL:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 The helper prepares the project, invokes a clean build, checks the CS+ summary
 and packages the HEX. No Python or SRecord installation is required.
@@ -152,3 +158,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.
 - Sending `z` or `Z` requests a normal MCU reset from the foreground loop.
 - App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.
+
+## Role and startup flow
+
+- Role: Transfer.
+- [F24 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
