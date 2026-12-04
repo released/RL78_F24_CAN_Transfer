@@ -1,5 +1,7 @@
 # RL78/F24 Custom Transfer Reference Target
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 This CS+ project provides the non-destructive `Custom Transfer` workflow.
 It verifies PC -> MCU CAN host -> CAN -> MCU device request/response traffic
 without erasing or writing application flash.
@@ -84,7 +86,7 @@ otherwise changes main-loop timing.
 Run from this Transfer directory with Windows PowerShell 5.1 and CS+/CC-RL:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 The helper prepares the project, invokes a clean build, checks the CS+ summary
@@ -100,17 +102,10 @@ archives other DefaultBuild files without deleting the recovery copies.
 
 ## Verification requirements
 
-After building all three projects, optional register/protocol models use the
-existing MSVC development environment:
+The selected project's CS+ hooks check its linked image. Optional native register/protocol models are maintainer verification and use the existing MSVC environment.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
-```
-
-This entry also checks Boot/App artifacts. Models cover initialization stages,
-flag capture/clear, statistics, trace settings and timer wrap. Normal discovery
-and Transfer Test are verified; waveform measurements, sustained stress and
-injected-fault recovery require their own board records.
+- Model coverage includes initialization stages, flag capture/clear, statistics, trace settings and timer wrap. It is separate from the normal CS+ firmware build.
+- Normal discovery and Transfer Test are verified. Waveform measurements, sustained stress and injected-fault recovery require their own board records.
 
 ## User code entry
 
@@ -148,11 +143,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## UART0 local reset
 
