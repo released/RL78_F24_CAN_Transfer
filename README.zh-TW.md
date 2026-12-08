@@ -72,16 +72,6 @@ hardware_init finish
 
 以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
-可直接使用 CS+／CC-RL 建置。以下為在此 Transfer 目錄透過 Windows PowerShell 5.1 執行的替代入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
 Helper 準備工程、呼叫 clean build、檢查 CS+ summary 並封裝 HEX，不需要安裝 Python 或 SRecord。
 
 | 檔案 | 用途 |
@@ -106,11 +96,10 @@ Helper 準備工程、呼叫 clean build、檢查 CS+ summary 並封裝 HEX，�
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
